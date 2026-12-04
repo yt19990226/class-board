@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>智慧班級大屏公佈欄 - 五年級導師專用</title>
-    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEnElEQVR4nO2dPVIcMRBGB5evwhE2cUoVAYEjbuHEoY+wIYlvQeSAgCpSkj0Ch8EBtcV4PJpRS90tafu9cGFmhL6vW62fHaYJAAAAAMJx5f3Au8P1u/czR+Pp9Oami/mDELweS0OY3Rjh9bEwgvoNEd4eTSOo3Qjh/dEwwheNhiB+GzT6vdpBJY14fH6pfezFcn97I76mJhMUXygRHsHLkRiixAhFBsgVH+H1yDWC1ARiA+SIj/B25BhBYgKVInAO4tui3b8iA+xFP+L7sNfPkvosO1Vs3RTh27E1JOQMBVkZgHn+mOToVl0DEP1tqe3/XQOQ+vtnS4e9LFCcARC/L0r12DQAY/9lsKVjUQYg+vukRJevqR+0iP6SjZBLRTvI7g7X72vTwuQ8MWUAi+hH+DQl/Z3qzzUDqC8FS0H8baz7p6kBED8Py35aNYDH+I/4MjT6a03XZBG4hkf1/+3nL/Nn9M7rw7Hq+sfnl2zDNBkCUo1D/A9S/WCRNZsXgWcQ/1+8+qMbA0AbMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwMEBwRKeCLUmdhOWsoC3dZ4DXh2P1MWlI426A0qPNGMEG1yEgJf6P74fVz3//Of332evDkWFBETcDLMVPiZ76nbkZMIEeLkNAifhLltcwHOhgbgAN8VPXYoJ6XIvAGvE17wGfmBpgHv2aws3vRRaoo/t1ALDFzACeL4AgC5TjkgEsxm1qAR0YAoKDAYKDAYKDAYKDAYLjYoC1Xb0e7xkRMwN4vlGcncFyGAKCY2qAeRbQTNnzexH9dbhmAA0TMPbrYm6AZS1QI+Dy2kuOfq/9DZcMoGECxLcprN3OBC7fYD0XVHIo9Aw7gDq4ngpOvcaccX0fq2m1+zTw8fmF/zomxLK/mq0DYIQ8rPuo+XcD538g/0bmE6/gMDWAl6ClnbXWvmhZycQA3pF8fl408TRQNUDrFI4R5KgVga3Fn9NTW3pHJQNsdbj16d3UGsL97Q2ZIINqA0i/8q3N+TlrRsAE+6gXga3O628ZAdJU1QAjjLUjtLElqiuBPXxbp4c2jESxAUaKrJHa6o1aBugp8npqS+9wKDQ4GCA4GCA4zbeDvcgtBGsKxhEXncgAwcEAwcEAwcEAwQlTBI5YoHkgygAsqY6BRKdVAzyd3q7UWgPdsKYrNUBw1AzQ00GMntrSO2IDjHjydqS21iKt05IGKKkDeoi8HtrQIyk9i4aAkbLACG3UomSWtrkO8HR6u7o7XL9LbniOQO9DGUR+mq1svpvmtwxwjq4evxcwTUT/mSoDTFO9CVqA+B/s1XLV08Ae64Ge2mJNbeBl7QXk1gKts0Ek4XPImcmJpnp7JlgK0Pv7AUZmr29zp/Hiub7UBKCPlvjTZLAX0FsxeGlo92/Rrl/u2gDZQI9c4aUruMXbvpIFIoxQjiTiS5bvq/f9pSuF04QhtihJ8TXnN1QOfpSYAHSoPbyjUgRygqgNGv2uLhzZwB7NgDOLXIygj0WmNU/dGKEeyyHWfezGEPtQUwEAAIA1fwGyuMeOkiX87QAAAABJRU5ErkJggg==">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Vue 3 CDN -->
@@ -716,209 +716,346 @@ body.pastel-whole-screen .recess-student-card .recess-inline-name{
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style id="refined-theme">
-/* ===== 美化版：統一視覺主題（只改顏色、陰影、圓角、字重；不動版面與功能） ===== */
-:root{
-  --bg:#f2f6f4;--surface:#fff;--ink:#21302b;--ink2:#5f716b;--line:#e0e8e5;
-  --teal:#0f8b78;--teal-d:#0a6a5b;--teal-l:#e2f4ef;
-  --coral:#e5484d;--coral-l:#fff3f3;--amber:#f5a524;--amber-l:#fff8e8;
-  --violet:#7c5cd6;--violet-l:#f6f2ff;--green:#2fb38a;--green-l:#f1faf6;
-  --shadow:0 1px 2px rgba(20,48,40,.05),0 10px 28px -12px rgba(20,48,40,.16);
-  --shadow-sm:0 1px 2px rgba(20,48,40,.06),0 4px 12px -6px rgba(20,48,40,.14);
+/* ===== DINOTAENG 棉花糖村手繪風格（僅調整視覺與色系，100% 保留原有功能） ===== */
+:root {
+  --quokka-oat: #f6efe2;       /* 燕麥奶油底色 */
+  --paper-cream: #fffdf8;      /* 棉花糖米白卡片 */
+  --quokka-fur: #b5835a;       /* 短尾矮袋鼠焦糖棕 */
+  --quokka-dark: #4a3525;      /* 手繪深可可線條與主文字 */
+  --quokka-muted: #7c6350;     /* 暖灰褐次要文字 */
+  --marshmallow-pink: #f4978e; /* 腮紅蜜桃粉（缺交） */
+  --marshmallow-pink-bg: #fff0ee;
+  --acorn-yellow: #f6bd60;     /* 橡實蜂蜜黃（訂正） */
+  --acorn-yellow-bg: #fff8e7;
+  --retro-blue: #84a59d;       /* 復古鼠尾草綠／藍（主按鈕與全齊） */
+  --retro-blue-dark: #5e7f77;
+  --retro-blue-bg: #edf5f3;
+  --bobo-sky: #9bb1ff;         /* 復古丹寧藍（補簽名） */
+  --bobo-sky-bg: #f0f4ff;
+  --sketch-shadow: 3px 3px 0px #4a3525;
+  --sketch-shadow-sm: 2px 2px 0px #4a3525;
 }
-html body.pastel-whole-screen{
-  font-family:'Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif!important;
-  color:var(--ink)!important;background-color:var(--bg)!important;
-  background-image:radial-gradient(900px 500px at 8% -10%,#d8f0ea 0%,transparent 60%),radial-gradient(800px 500px at 100% 0%,#ece6fb 0%,transparent 55%),radial-gradient(700px 500px at 60% 110%,#fdeedd 0%,transparent 60%)!important;
-  background-size:auto!important;background-position:0 0!important;background-attachment:fixed!important;
-}
-/* 面板 */
-html body.pastel-whole-screen .glass-panel,
-html body.pastel-whole-screen aside .glass-panel:nth-of-type(n){
-  background:var(--surface)!important;border:1px solid var(--line)!important;
-  border-radius:20px!important;box-shadow:var(--shadow)!important;color:var(--ink)!important;
-}
-html body.pastel-whole-screen header.glass-panel{
-  border-bottom:3px solid var(--teal)!important;border-radius:20px!important;
-}
-html body.pastel-whole-screen .glass-panel :is(h1,h2,h3,h4){color:var(--ink)!important;letter-spacing:.01em}
-html body.pastel-whole-screen header h1{color:var(--teal-d)!important;font-weight:900!important}
-html body.pastel-whole-screen :is(.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500){color:var(--ink2)!important}
-html body.pastel-whole-screen :is(.text-indigo-200,.text-indigo-300,.text-indigo-400){color:var(--teal)!important}
-html body.pastel-whole-screen :is(.bg-slate-900,.bg-slate-800,.bg-slate-950,.bg-slate-900\/90,.bg-slate-900\/80,.bg-slate-900\/70){
-  background:#f1f6f4!important;border-color:var(--line)!important;
-}
-html body.pastel-whole-screen :is(.border-slate-700,.border-slate-800,.border-slate-600,.border-slate-700\/60,.border-slate-700\/80){border-color:var(--line)!important}
 
-/* 按鈕：基礎 */
-html body.pastel-whole-screen button:not(:disabled){
-  font-family:inherit;border-radius:12px!important;cursor:pointer;
-  transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease!important;
+/* 1. 整體背景：燕麥奶油手帳紙＋復古波點 */
+html body.pastel-whole-screen {
+  font-family: 'Huninn', 'Iansui', 'Noto Sans TC', -apple-system, sans-serif !important;
+  color: var(--quokka-dark) !important;
+  background-color: var(--quokka-oat) !important;
+  background-image:
+    radial-gradient(#dfd1bc 2px, transparent 2px),
+    radial-gradient(#e7dccb 2px, transparent 2px) !important;
+  background-size: 40px 40px !important;
+  background-position: 0 0, 20px 20px !important;
+  background-attachment: fixed !important;
 }
-html body.pastel-whole-screen button:hover:not(:disabled){transform:translateY(-1px)}
-html body.pastel-whole-screen button:active:not(:disabled){transform:translateY(0) scale(.98)}
-html body.pastel-whole-screen button:disabled{opacity:.45!important}
+
+html body.pastel-whole-screen :is(button, input, select, textarea, h1, h2, h3, h4, label, .font-mono) {
+  font-family: inherit !important;
+}
+
+/* 2. 主面板與頂部導覽列：手繪粗框＋微不規則圓角 */
+html body.pastel-whole-screen .glass-panel,
+html body.pastel-whole-screen aside .glass-panel:nth-of-type(n) {
+  background: var(--paper-cream) !important;
+  border: 2.5px solid var(--quokka-dark) !important;
+  border-radius: 22px 26px 24px 20px / 24px 20px 26px 22px !important;
+  box-shadow: var(--sketch-shadow) !important;
+  color: var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen header.glass-panel {
+  background: linear-gradient(90deg, #fffdf8 0%, #f9f1e4 100%) !important;
+  border: 2.5px solid var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen header h1 {
+  color: var(--quokka-dark) !important;
+  font-weight: 900 !important;
+  text-shadow: 1.5px 1.5px 0px #e8d5be;
+}
+
+html body.pastel-whole-screen :is(h1, h2, h3, h4) {
+  color: var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen :is(.text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400, .text-slate-500) {
+  color: var(--quokka-muted) !important;
+}
+
+html body.pastel-whole-screen :is(.text-indigo-200, .text-indigo-300, .text-indigo-400) {
+  color: var(--retro-blue-dark) !important;
+}
+
+html body.pastel-whole-screen :is(.bg-slate-900, .bg-slate-800, .bg-slate-950, .bg-slate-900\/90, .bg-slate-900\/80, .bg-slate-900\/70) {
+  background: #f3eadc !important;
+  border-color: #cbb8a0 !important;
+}
+
+/* 3. 美式復古手繪按鈕（立體黑褐陰影＋按壓下沉效果） */
+html body.pastel-whole-screen button:not(:disabled) {
+  border-radius: 14px !important;
+  border: 2px solid var(--quokka-dark) !important;
+  box-shadow: var(--sketch-shadow-sm) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+html body.pastel-whole-screen button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen button[class*="bg-"] :is(span, i, svg, div, b, strong) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+
+/* 按鈕色系配置：焦糖棕 / 鼠尾草綠 / 橡實黃 / 腮紅粉 */
 html body.pastel-whole-screen button.bg-slate-700,
 html body.pastel-whole-screen button.bg-slate-800,
-html body.pastel-whole-screen header button.bg-slate-700{
-  background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-sm)!important;
+html body.pastel-whole-screen header button.bg-slate-700 {
+  background: #fffdf8 !important;
+  color: var(--quokka-dark) !important;
 }
-html body.pastel-whole-screen button.bg-slate-700 *,html body.pastel-whole-screen header button.bg-slate-700 *{color:var(--ink)!important}
-html body.pastel-whole-screen :is(button,span,label).bg-indigo-600,
-html body.pastel-whole-screen :is(button,span,label).bg-indigo-500,
-html body.pastel-whole-screen header button.bg-emerald-800{
-  background:linear-gradient(180deg,#14a08a,var(--teal))!important;color:#fff!important;
-  border:1px solid var(--teal-d)!important;box-shadow:0 4px 10px -4px rgba(15,139,120,.55)!important;
-}
-html body.pastel-whole-screen :is(button,span,label).bg-indigo-600 *,html body.pastel-whole-screen header button.bg-emerald-800 *{color:#fff!important}
-html body.pastel-whole-screen :is(button,span).bg-amber-500:not(.recess-task-chip),
-html body.pastel-whole-screen :is(button,span).bg-amber-400{
-  background:linear-gradient(180deg,#ffbd45,var(--amber))!important;color:#3a2800!important;border:1px solid #d98e0a!important;
-}
-html body.pastel-whole-screen :is(button,span).bg-amber-500 *,html body.pastel-whole-screen :is(button,span).bg-amber-400 *{color:#3a2800!important}
-html body.pastel-whole-screen :is(button.bg-emerald-600,button.bg-emerald-500){background:var(--green)!important;color:#fff!important;border:1px solid #23966f!important}
-html body.pastel-whole-screen :is(button.bg-rose-600,button.bg-rose-500):not([class*="shrink-0"]){background:var(--coral)!important;color:#fff!important;border:1px solid #c93a3f!important}
-html body.pastel-whole-screen :is(button.bg-purple-600,button.bg-purple-500){background:var(--violet)!important;color:#fff!important;border:1px solid #6547bd!important}
 
-/* 輸入框 */
-html body.pastel-whole-screen :is(input:not([type=checkbox]):not([type=radio]),textarea,select){
-  background:#fff!important;color:var(--ink)!important;border:1px solid #d3dedb!important;
-  border-radius:12px!important;box-shadow:inset 0 1px 2px rgba(20,48,40,.04)!important;
+html body.pastel-whole-screen :is(button, span, label).bg-indigo-600,
+html body.pastel-whole-screen :is(button, span, label).bg-indigo-500,
+html body.pastel-whole-screen header button.bg-emerald-800 {
+  background: var(--quokka-fur) !important;
+  color: #ffffff !important;
 }
-html body.pastel-whole-screen :is(input,textarea,select):focus{
-  outline:none!important;border-color:var(--teal)!important;box-shadow:0 0 0 3px rgba(15,139,120,.18)!important;
+
+html body.pastel-whole-screen :is(button, span).bg-amber-500:not(.recess-task-chip),
+html body.pastel-whole-screen :is(button, span).bg-amber-400 {
+  background: var(--acorn-yellow) !important;
+  color: var(--quokka-dark) !important;
 }
-html body.pastel-whole-screen :is(input,textarea)::placeholder{color:#9aaaa5!important}
-html body.pastel-whole-screen input[type=checkbox],html body.pastel-whole-screen input[type=radio]{accent-color:var(--teal)}
 
-/* 篩選分頁 */
-html body.pastel-whole-screen .rounded-xl.bg-slate-900\/90,
-html body.pastel-whole-screen div.bg-slate-900\/90.p-1{background:#eaf1ee!important;border:1px solid var(--line)!important;border-radius:14px!important}
-
-/* 學生卡片：白底＋狀態色左側色條 */
-html body.pastel-whole-screen .pastel-card:nth-child(n){
-  background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;
-  box-shadow:var(--shadow-sm),inset 6px 0 0 var(--green)!important;color:var(--ink)!important;
+html body.pastel-whole-screen :is(button.bg-emerald-600, button.bg-emerald-500) {
+  background: var(--retro-blue) !important;
+  color: #ffffff !important;
 }
-html body.pastel-whole-screen .pastel-card[class*="border-emerald-800"]:nth-child(n){background:var(--green-l)!important;border-color:#cfe9df!important}
-html body.pastel-whole-screen .pastel-card[class*="border-rose-600"]:nth-child(n){
-  background:var(--coral-l)!important;border-color:#f6c4c6!important;box-shadow:var(--shadow-sm),inset 6px 0 0 var(--coral)!important}
-html body.pastel-whole-screen .pastel-card[class*="border-amber-500"]:nth-child(n){
-  background:var(--amber-l)!important;border-color:#f5dba4!important;box-shadow:var(--shadow-sm),inset 6px 0 0 var(--amber)!important}
-html body.pastel-whole-screen .pastel-card[class*="border-purple-500"]:nth-child(n){
-  background:var(--violet-l)!important;border-color:#d9cdf5!important;box-shadow:var(--shadow-sm),inset 6px 0 0 var(--violet)!important}
-html body.pastel-whole-screen .pastel-card:hover{box-shadow:var(--shadow),inset 6px 0 0 var(--teal)!important}
-html body.pastel-whole-screen .pastel-card :is(h3,.normal-inline-name){color:var(--ink)!important;font-weight:800!important}
-/* 座號徽章 */
-html body.pastel-whole-screen .pastel-card span.bg-indigo-600{
-  background:var(--teal-l)!important;color:var(--teal-d)!important;border:1px solid #bfe3da!important;box-shadow:none!important;border-radius:10px!important}
-/* 下課大屏卡片 */
-html body.pastel-whole-screen .recess-student-card.pastel-card:nth-child(n){
-  background:linear-gradient(180deg,#fffdf6,var(--amber-l))!important;border:1px solid #f1d899!important;
-  box-shadow:var(--shadow-sm),inset 0 6px 0 var(--amber)!important;color:var(--ink)!important}
-html body.pastel-whole-screen .recess-student-card.pastel-card span.bg-amber-400{
-  background:var(--amber)!important;color:#3a2800!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
-html body.pastel-whole-screen .recess-student-card[class*="bg-yellow-400"]{
-  background:linear-gradient(180deg,#fff6bf,#fde68a)!important;border:1px solid #f0cb52!important;color:var(--ink)!important;box-shadow:var(--shadow-sm)!important}
-html body.pastel-whole-screen .recess-student-card:not(.pastel-card):not([class*="bg-yellow-400"]){background:#fff!important;border:1px solid var(--line)!important}
 
-/* 任務標籤（缺交／訂正／簽名）— 膠囊狀 */
+html body.pastel-whole-screen :is(button.bg-rose-600, button.bg-rose-500):not([class*="shrink-0"]) {
+  background: var(--marshmallow-pink) !important;
+  color: var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen :is(button.bg-purple-600, button.bg-purple-500) {
+  background: var(--bobo-sky) !important;
+  color: var(--quokka-dark) !important;
+}
+
+/* 4. 學生卡片：棉花糖貼紙風 */
+html body.pastel-whole-screen .pastel-card:nth-child(n) {
+  background: var(--paper-cream) !important;
+  border: 2px solid var(--quokka-dark) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--sketch-shadow-sm) !important;
+  color: var(--quokka-dark) !important;
+}
+
+/* 狀態底色（柔和復古色調） */
+html body.pastel-whole-screen .pastel-card[class*="border-emerald-800"]:nth-child(n) {
+  background: var(--retro-blue-bg) !important;
+}
+
+html body.pastel-whole-screen .pastel-card[class*="border-rose-600"]:nth-child(n) {
+  background: var(--marshmallow-pink-bg) !important;
+}
+
+html body.pastel-whole-screen .pastel-card[class*="border-amber-500"]:nth-child(n) {
+  background: var(--acorn-yellow-bg) !important;
+}
+
+html body.pastel-whole-screen .pastel-card[class*="border-purple-500"]:nth-child(n) {
+  background: var(--bobo-sky-bg) !important;
+}
+
+/* 座號徽章：短尾矮袋鼠焦糖棕小圓牌 */
+html body.pastel-whole-screen .pastel-card span.bg-indigo-600 {
+  background: var(--quokka-fur) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--quokka-dark) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* 下課大屏模式卡片 */
+html body.pastel-whole-screen .recess-student-card.pastel-card:nth-child(n) {
+  background: #fffdf8 !important;
+  border: 2.5px solid var(--quokka-dark) !important;
+  box-shadow: 4px 4px 0px var(--quokka-fur) !important;
+}
+
+html body.pastel-whole-screen .recess-student-card.pastel-card span.bg-amber-400 {
+  background: var(--acorn-yellow) !important;
+  color: var(--quokka-dark) !important;
+  border: 2px solid var(--quokka-dark) !important;
+  border-radius: 12px !important;
+}
+
+/* 5. 復古棉花糖標籤（缺交 / 訂正 / 補簽名） */
 html body.pastel-whole-screen button.rounded-lg[class*="bg-rose-600"],
 html body.pastel-whole-screen button.rounded-lg[class*="bg-amber-500"],
-html body.pastel-whole-screen button.rounded-lg[class*="bg-purple-600"]{
-  border-radius:999px!important;font-weight:800!important;box-shadow:0 2px 6px -2px rgba(20,48,40,.35)!important;border:0!important}
-html body.pastel-whole-screen button.rounded-lg[class*="bg-rose-600"]{background:var(--coral)!important;color:#fff!important}
-html body.pastel-whole-screen button.rounded-lg[class*="bg-amber-500"]{background:var(--amber)!important;color:#3a2800!important}
-html body.pastel-whole-screen button.rounded-lg[class*="bg-purple-600"]{background:var(--violet)!important;color:#fff!important}
-html body.pastel-whole-screen button.rounded-lg[class*="bg-rose-600"] i,
-html body.pastel-whole-screen button.rounded-lg[class*="bg-purple-600"] i{background:rgba(255,255,255,.28)!important;color:#fff!important}
-html body.pastel-whole-screen button.rounded-lg[class*="bg-amber-500"] i{background:rgba(58,40,0,.16)!important;color:#3a2800!important}
+html body.pastel-whole-screen button.rounded-lg[class*="bg-purple-600"] {
+  border-radius: 999px !important;
+  font-weight: 900 !important;
+  border: 1.5px solid var(--quokka-dark) !important;
+  box-shadow: 1.5px 1.5px 0px var(--quokka-dark) !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+/* 缺交：腮紅粉 */
+html body.pastel-whole-screen button.rounded-lg[class*="bg-rose-600"] {
+  background: var(--marshmallow-pink) !important;
+  color: var(--quokka-dark) !important;
+}
+
+/* 訂正：橡實黃 */
+html body.pastel-whole-screen button.rounded-lg[class*="bg-amber-500"] {
+  background: var(--acorn-yellow) !important;
+  color: var(--quokka-dark) !important;
+}
+
+/* 補簽名：復古丹寧藍 */
+html body.pastel-whole-screen button.rounded-lg[class*="bg-purple-600"] {
+  background: var(--bobo-sky) !important;
+  color: var(--quokka-dark) !important;
+}
+
+/* 全齊徽章：鼠尾草綠 */
 html body.pastel-whole-screen .pastel-card .bg-emerald-950\/80,
-html body.pastel-whole-screen .bg-emerald-950\/80.text-emerald-300{
-  background:#dff3ea!important;color:#16805e!important;border:1px solid #bfe3d2!important;border-radius:999px!important}
-html body.pastel-whole-screen .bg-emerald-950\/80 *{color:#16805e!important}
-
-/* 公告／提醒區塊 */
-html body.pastel-whole-screen :is(.bg-amber-950\/80,.bg-amber-950\/60,.bg-amber-950\/40){background:var(--amber-l)!important;border-color:#f5dba4!important;color:#6b4a05!important}
-html body.pastel-whole-screen :is(.bg-emerald-950\/40,.bg-emerald-900\/80){background:var(--green-l)!important;border-color:#cfe9df!important;color:#16805e!important}
-html body.pastel-whole-screen :is(.recess-pending-announcements,.cb-reminder-spotlight){
-  background:#fff!important;border:1px solid #f5dba4!important;border-radius:20px!important;box-shadow:var(--shadow)!important}
-
-/* 時鐘 */
-html body.pastel-whole-screen .board-header-clock,html body.pastel-whole-screen .cb-header-clock{
-  background:#f1f6f4!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;color:var(--ink)!important}
-html body.pastel-whole-screen .board-header-clock .board-digital-clock{color:var(--teal-d)!important}
-html body.pastel-whole-screen .board-header-clock .board-analog-clock{background:#fff!important;border:1px solid #cfdcd8!important}
-
-/* 捲軸 */
-::-webkit-scrollbar-track{background:transparent!important}
-::-webkit-scrollbar-thumb{background:#c5d3ce!important;border-radius:6px}
-::-webkit-scrollbar-thumb:hover{background:#9fb4ad!important}
-
-/* ===== 聯絡簿：紙本筆記本質感 ===== */
-html body.pastel-whole-screen .cb-board{
-  background-color:#f5f3ec!important;
-  background-image:radial-gradient(800px 420px at 10% -10%,#dff1ea,transparent 60%),radial-gradient(700px 420px at 100% 0%,#efe9fb,transparent 55%)!important;
-  background-size:auto!important;background-position:0 0!important;color:var(--ink)!important;
-}
-html body.pastel-whole-screen .cb-top{border-bottom:2px solid var(--teal)!important}
-html body.pastel-whole-screen .cb-top strong{color:var(--teal-d)!important;font-weight:900!important}
-html body.pastel-whole-screen .cb-panel{
-  background:#fff!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--shadow)!important;color:var(--ink)!important}
-html body.pastel-whole-screen .cb-panel h3{color:var(--ink)!important;font-weight:900!important}
-html body.pastel-whole-screen .cb-panel-count{background:var(--teal-l)!important;color:var(--teal-d)!important;border-radius:999px!important}
-html body.pastel-whole-screen .cb-board .cb-top button.cb-btn,
-html body.pastel-whole-screen .cb-btn{
-  background:#fff!important;color:var(--teal-d)!important;border:1px solid #bfe3da!important;
-  border-radius:999px!important;box-shadow:var(--shadow-sm)!important;font-weight:800!important}
-html body.pastel-whole-screen .cb-board .cb-top button.cb-btn:hover,html body.pastel-whole-screen .cb-btn:hover{background:var(--teal-l)!important}
-html body.pastel-whole-screen .cb-board .cb-top button.cb-btn *{color:inherit!important}
-html body.pastel-whole-screen .cb-morning-entry{background:#eaf4ff!important;border:1px solid #c6dcf1!important;color:var(--ink)!important;border-radius:14px!important}
-html body.pastel-whole-screen .cb-news-panel .cb-fill-entry{background:var(--amber-l)!important;border:1px solid #f5dba4!important;color:var(--ink)!important;border-radius:14px!important}
-html body.pastel-whole-screen .cb-board .cb-fill-text{color:var(--ink)!important}
-html body.pastel-whole-screen .cb-board .cb-reminder-tag{background:#fde9b0!important;color:#5b3608!important}
-html body.pastel-whole-screen .cb-board .cb-writing{
-  background:#fffefb!important;border:1px solid var(--line)!important;border-radius:22px!important;
-  box-shadow:var(--shadow),inset 0 0 0 6px #fff,inset 0 0 0 7px #eee9dc!important;padding:16px 22px!important}
-html body.pastel-whole-screen .cb-board :is(.cb-column,.cb-part){color:#26332f!important}
-html body.pastel-whole-screen .cb-board .cb-index{color:var(--coral)!important}
-html body.pastel-whole-screen .cb-board .cb-date{color:var(--teal-d)!important}
-html body.pastel-whole-screen .cb-editor .cb-dialog,html body.pastel-whole-screen .cb-dialog{border-radius:24px!important;border:1px solid var(--line)!important}
-
-/* ===== 修正：按鈕內的文字不要另外有底框，且與按鈕底色有明確對比 ===== */
-html body.pastel-whole-screen button[class*="bg-"] :is(span,i,svg,div,b,strong){
-  background:transparent!important;background-color:transparent!important;
-  border-color:transparent!important;box-shadow:none!important;color:inherit!important;
-}
-/* 文字顏色（按鈕本身）：深色底用白字、淺色底用深字 */
-html body.pastel-whole-screen button:is(.bg-indigo-600,.bg-indigo-500,.bg-emerald-800,.bg-emerald-700,.bg-teal-700){color:#fff!important}
-html body.pastel-whole-screen button:is(.bg-amber-500,.bg-amber-400,.bg-yellow-500){color:#3a2800!important}
-html body.pastel-whole-screen button:is(.bg-slate-700,.bg-slate-800,.bg-slate-600){color:var(--ink)!important}
-/* 數量小徽章：半透明圓點，數字清楚 */
-html body.pastel-whole-screen button[class*="bg-"] span.rounded-full{
-  background:rgba(255,255,255,.28)!important;color:inherit!important;font-weight:900!important;padding-left:7px!important;padding-right:7px!important}
-html body.pastel-whole-screen button:is(.bg-amber-500,.bg-amber-400) span.rounded-full{background:rgba(58,40,0,.14)!important}
-html body.pastel-whole-screen button:is(.bg-slate-700,.bg-slate-800) span.rounded-full{background:var(--teal-l)!important;color:var(--teal-d)!important}
-/* 未選取的分頁：文字清楚、不另外加框 */
-html body.pastel-whole-screen button.text-slate-400:not([class*="bg-"]){color:var(--ink2)!important;background:transparent!important}
-html body.pastel-whole-screen button.text-slate-400:not([class*="bg-"]):hover{color:var(--ink)!important;background:rgba(255,255,255,.7)!important}
-/* 任務標籤內的文字同樣不加底框（打勾圖示維持淡色圓點） */
-html body.pastel-whole-screen button.rounded-lg[class*="bg-rose-600"] span,
-html body.pastel-whole-screen button.rounded-lg[class*="bg-amber-500"] span,
-html body.pastel-whole-screen button.rounded-lg[class*="bg-purple-600"] span{background:transparent!important;box-shadow:none!important}
-
-/* ===== 可愛字體：粉圓體（Huninn）；聯絡簿維持手寫體 ===== */
-html body.pastel-whole-screen{
-  font-family:'Huninn','Iansui','Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif!important;
-  letter-spacing:.02em;
-}
-html body.pastel-whole-screen :is(button,input,select,textarea,h1,h2,h3,h4,label,.font-mono){
-  font-family:inherit!important;
-}
-html body.pastel-whole-screen .font-mono{font-variant-numeric:tabular-nums}
-html body.pastel-whole-screen .cb-font,html body.pastel-whole-screen .cb-font :is(button,input,h3,p,span,strong){
-  font-family:'Iansui','Huninn','DFKai-SB','Noto Sans TC',serif!important;
+html body.pastel-whole-screen .bg-emerald-950\/80.text-emerald-300 {
+  background: #d8ebe6 !important;
+  color: #2f574e !important;
+  border: 1.5px solid #6b968c !important;
+  border-radius: 999px !important;
 }
 
+html body.pastel-whole-screen .bg-emerald-950\/80 * {
+  color: #2f574e !important;
+}
+
+/* 6. 復古校園時鐘與公告欄 */
+html body.pastel-whole-screen .board-header-clock,
+html body.pastel-whole-screen .cb-header-clock {
+  background: #fffdf8 !important;
+  border: 2px solid var(--quokka-dark) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--sketch-shadow-sm) !important;
+}
+
+html body.pastel-whole-screen .board-header-clock .board-digital-clock {
+  color: var(--quokka-fur) !important;
+}
+
+html body.pastel-whole-screen :is(.bg-amber-950\/80, .bg-amber-950\/60, .bg-amber-950\/40) {
+  background: #fff6e0 !important;
+  border: 1.5px solid var(--quokka-fur) !important;
+  color: var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen :is(.recess-pending-announcements, .cb-reminder-spotlight) {
+  background: #fffdf8 !important;
+  border: 2.5px solid var(--quokka-dark) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--sketch-shadow) !important;
+}
+
+/* 7. 聯絡簿：Marshville 棉花糖村日誌風格 */
+html body.pastel-whole-screen .cb-board {
+  background-color: var(--quokka-oat) !important;
+  background-image:
+    radial-gradient(#dfd1bc 2px, transparent 2px),
+    radial-gradient(#e7dccb 2px, transparent 2px) !important;
+  background-size: 40px 40px !important;
+  background-position: 0 0, 20px 20px !important;
+  color: var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen .cb-font,
+html body.pastel-whole-screen .cb-font :is(button, input, h3, p, span, strong) {
+  font-family: 'Iansui', 'Huninn', 'DFKai-SB', serif !important;
+}
+
+html body.pastel-whole-screen .cb-top {
+  border-bottom: 2.5px dashed var(--quokka-fur) !important;
+}
+
+html body.pastel-whole-screen .cb-top strong {
+  color: var(--quokka-dark) !important;
+}
+
+html body.pastel-whole-screen .cb-panel {
+  background: var(--paper-cream) !important;
+  border: 2.5px solid var(--quokka-dark) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--sketch-shadow) !important;
+}
+
+html body.pastel-whole-screen .cb-morning-entry {
+  background: var(--retro-blue-bg) !important;
+  border: 1.5px solid var(--retro-blue) !important;
+  border-radius: 14px !important;
+}
+
+html body.pastel-whole-screen .cb-news-panel .cb-fill-entry {
+  background: var(--acorn-yellow-bg) !important;
+  border: 1.5px solid var(--acorn-yellow) !important;
+  border-radius: 14px !important;
+}
+
+html body.pastel-whole-screen .cb-board .cb-writing {
+  background: #fffdf8 !important;
+  border: 2.5px solid var(--quokka-dark) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--sketch-shadow), inset 0 0 0 8px #f6efe2 !important;
+  padding: 18px 24px !important;
+}
+
+html body.pastel-whole-screen .cb-board .cb-index {
+  color: #d95d53 !important; /* 復古磚紅圓圈序號 */
+}
+
+html body.pastel-whole-screen .cb-board .cb-date {
+  color: var(--quokka-fur) !important;
+}
+</style>
+<style id="marshville-color-unify">
+html body.pastel-whole-screen header .bg-gradient-to-tr {background:#e4d0b8!important;color:#4a3525!important;border:2px solid #4a3525!important;box-shadow:2px 2px 0 #4a3525!important}
+html body.pastel-whole-screen header h1,html body.pastel-whole-screen header h1 i {color:#4a3525!important;text-shadow:none!important}
+html body.pastel-whole-screen header button[class*="bg-indigo-800"] {background:#ead8c3!important;color:#4a3525!important;border:2px solid #4a3525!important;box-shadow:2px 2px 0 #4a3525!important}
+html body.pastel-whole-screen header button[class*="bg-indigo-800"] * {color:inherit!important;background:transparent!important}
+html body.pastel-whole-screen header span.bg-slate-800\/80 {background:#f3eadc!important;color:#4a3525!important;border-color:#bda58b!important}
+html body.pastel-whole-screen header span.bg-rose-950\/80 {background:#fff0ee!important;color:#803f39!important;border-color:#d69a92!important}
+html body.pastel-whole-screen header span.bg-amber-950\/80 {background:#fff8e7!important;color:#73501e!important;border-color:#d9b779!important}
+html body.pastel-whole-screen header span.bg-purple-950\/80 {background:#f0f4ff!important;color:#455583!important;border-color:#a6b5df!important}
+html body.pastel-whole-screen header span:is(.bg-slate-800\/80,.bg-rose-950\/80,.bg-amber-950\/80,.bg-purple-950\/80) strong {color:inherit!important}
+html body.pastel-whole-screen header .fa-solid {text-shadow:none!important}
+html body.pastel-whole-screen button.bg-indigo-600,html body.pastel-whole-screen button.bg-indigo-500 {background:#e4d0b8!important;color:#4a3525!important}
+html body.pastel-whole-screen button:is(.bg-indigo-600,.bg-indigo-500,.bg-rose-600,.bg-purple-600,.bg-emerald-600,.bg-amber-500) :is(i,span,svg){color:inherit!important}
+</style>
+<style id="roster-contrast-fix">
+html body.pastel-whole-screen #app header button#roster-edit-button,
+html body.pastel-whole-screen #app header button#roster-edit-button:hover,
+html body.pastel-whole-screen #app header button#roster-edit-button:focus-visible {
+ background: #ead8c3 !important; color: #4a3525 !important; border: 2px solid #4a3525 !important; font-weight: 900 !important; text-shadow: none !important; opacity: 1 !important; box-shadow: 2px 2px 0 #4a3525 !important;
+}
+html body.pastel-whole-screen #app header button#roster-edit-button i {color:#4a3525!important;background:transparent!important;opacity:1!important;}
+</style>
+<style id="toolbox-single-line">
+/* 大屏互動工具：三個按鈕文字不換行，縮減內距以保留完整標籤。 */
+html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;}
+html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button {white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;min-width:0!important;padding:8px 3px!important;gap:3px!important;font-size:12px!important;}
+html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i {flex-shrink:0;font-size:12px!important;}
 </style>
 </head>
 <body class="pastel-whole-screen h-screen w-screen overflow-hidden">
@@ -1033,9 +1170,9 @@ html body.pastel-whole-screen .cb-font,html body.pastel-whole-screen .cb-font :i
 
                             <!-- 快捷修改名單按鈕 -->
                             <button @click="openRosterModal" 
-                                    class="ml-1 bg-indigo-800/80 hover:bg-indigo-700 text-indigo-100 text-xs px-2.5 py-1 rounded-lg border border-indigo-400/50 flex items-center gap-1 font-bold transition shadow" 
+                                    id="roster-edit-button" style="background:#ead8c3!important;color:#4a3525!important;border:2px solid #4a3525!important" class="ml-1 text-xs px-2.5 py-1 rounded-lg flex items-center gap-1 font-bold transition shadow" 
                                     title="快速修改全班學生姓名與座號">
-                                <i class="fa-solid fa-user-pen text-amber-300"></i> 修改名單 ({{ students.length }}人)
+                                <i class="fa-solid fa-user-pen"></i> 修改名單 ({{ students.length }}人)
                             </button>
                         </div>
                         <div class="flex items-center gap-1.5 mt-0.5 text-xs font-bold flex-wrap">
