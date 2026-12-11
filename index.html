@@ -2910,26 +2910,60 @@ html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i
                     showRosterModal.value = true;
                 };
 
-                const saveRoster = () => {
-                    const names = rosterInputText.value.split('\n').map(n => n.trim()).filter(n => n.length > 0);
-                    if (names.length === 0) return;
-
-                    students.value = names.map((name, idx) => ({
-                        id: idx + 1,
-                        name: name,
-                        missing: [],
-                        correction: [],
-                        signature: []
-                    }));
-                    saveAllData();
-                    showRosterModal.value = false;
-                    showToast('班級名冊已成功更新！');
+                const saveRoster = async () => {
+                    if (!cloudLoaded || !cloudDocRef || !cloudUser.value || needsClassSetup.value) { alert("請先完成雲端登入與同步。"); return; }
+                    const names = rosterInputText.value.split(/\r?\n/).map(n => n.trim()).filter(Boolean);
+                    if (!names.length) return;
+                    const old = [...students.value];
+                    if (new Set(names).size !== names.length || new Set(old.map(s=>s.name)).size !== old.length) {
+                        alert('名冊有重複姓名，請先以姓名加上區別文字，避免紀錄配錯。'); return;
+                    }
+                    const matches = names.map(name => old.find(s => s.name === name));
+                    const used = new Set(matches.filter(Boolean));
+                    // 姓名完全相同者優先；改名必須由老師確認，不自動猜測身分。
+                    for (let i=0;i<names.length;i++) {
+                        if (matches[i]) continue;
+                        const candidate = old.find(s => Number(s.id) === i+1 && !used.has(s));
+                        if (candidate && confirm(`第 ${i+1} 號：將「${candidate.name}」改名為「${names[i]}」，並保留原紀錄？\n確定＝改名；取消＝新增學生。`)) {
+                            matches[i]=candidate; used.add(candidate);
+                        }
+                    }
+                    const removed=old.filter(s=>!used.has(s));
+                    if (removed.length && !confirm('以下學生將移出名冊，其個人紀錄也會移除：\n'+removed.map(s=>s.name).join('、')+'\n確定繼續？')) return;
+                    try { localStorage.setItem('roster_backup_'+cloudUser.value.uid, JSON.stringify({students:students.value,reminders:reminders.value,updatedAt:Date.now()})); }
+                    catch(e) { alert('無法建立名冊修改前備份，已取消更新。'); return; }
+                    const previousReminders = reminders.value;
+                    const idMap = new Map();
+                    const next = names.map((name,i)=>{
+                        const prev=matches[i];
+                        if(prev) idMap.set(String(prev.id),String(i+1));
+                        return {...(prev || {missing:[],correction:[],signature:[]}),id:i+1,name};
+                    });
+                    const remap = ids => ids.map(id=>idMap.get(String(id))).filter(Boolean);
+                    reminders.value = reminders.value.flatMap(r=>{
+                        const ids=getReminderStudentIds(r);
+                        if(!ids.length) return [r];
+                        const mapped=remap(ids);
+                        if(!mapped.length) return [];
+                        const copy={...r,studentIds:mapped}; delete copy.studentId; return [copy];
+                    });
+                    newReminderStudentIds.value=remap(newReminderStudentIds.value);
+                    studentUndoHistory.value=[]; studentRedoHistory.value=[];
+                    resetPickedStudents(); selectedStudent.value=null;
+                    students.value=next;
+                    if (!(await saveAllData())) {
+                        students.value=old; reminders.value=previousReminders;
+                        cancelReminderEdit();
+                        alert('雲端儲存未成功，請確認網路後重新同步再試。'); return;
+                    }
+                    showRosterModal.value=false;
+                    showToast('班級名冊已更新，保留原學生紀錄！');
                 };
 
                 // 多教師隔離：每個 UID 僅存取 /users/{uid}/board/current。
                 // 不再使用跨帳號共用的 localStorage 鍵作為自動載入或儲存來源。
                 const saveAllData = async () => {
-                    if (!cloudLoaded || !cloudDocRef || !cloudUser.value || needsClassSetup.value) return;
+                    if (!cloudLoaded || !cloudDocRef || !cloudUser.value || needsClassSetup.value) return false;
                     const target = cloudDocRef;
                     const uid = cloudUser.value.uid;
                     const payload = {
@@ -2943,12 +2977,14 @@ html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i
                     try {
                         await setDoc(target, payload);
                         if (cloudUser.value?.uid === uid) isCloudConnected.value = true;
+                        return true;
                     } catch (e) {
                         if (cloudUser.value?.uid === uid) {
                             isCloudConnected.value = false;
                             cloudError.value = '雲端儲存失敗，請確認網路與資料庫權限。';
                         }
                         console.warn('Cloud save failed:', e);
+                        return false;
                     }
                 };
                 const setupCloudListener = () => {
