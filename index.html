@@ -713,6 +713,17 @@ body.pastel-whole-screen .recess-student-card .recess-inline-name{
  body.pastel-whole-screen .recess-history-toolbar .history-action-btn{padding:5px 10px}
 }
 
+
+/* 公告自適應與教師手動字級：覆蓋舊版固定上限 */
+html body.pastel-whole-screen .recess-pending-announcements{height:var(--notice-height)!important;max-height:var(--notice-height)!important;flex:0 0 auto!important;min-height:0!important}
+html body.pastel-whole-screen .recess-pending-notice-list{align-content:stretch!important;align-items:stretch!important;overflow-y:auto!important}
+html body.pastel-whole-screen .recess-pending-notice-list>div{font-size:var(--notice-font)!important;line-height:1.3!important;flex:1 1 100%;flex-wrap:wrap;align-content:center;overflow-wrap:anywhere;min-width:0;max-width:100%}
+html body.pastel-whole-screen .recess-pending-notice-list>div>span{white-space:normal;max-width:100%}
+.board-size-control{display:inline-flex;align-items:center;gap:5px;font-size:12px!important;color:#594638!important;white-space:nowrap;background:#fff8ec;border:1px solid #b9a58c;border-radius:8px;padding:3px 6px;flex-shrink:0}
+.board-size-control input{width:85px;accent-color:#9c7957;cursor:pointer}.board-size-control button{font-size:12px!important;color:#594638!important;background:#efe1cf!important;padding:2px 5px;border-radius:5px}
+.cb-writing{overflow:auto!important}.cb-writing .cb-date{font-size:var(--cb-date-size,40px)!important}
+
+html body.pastel-whole-screen .recess-student-grid{overflow-y:auto!important;grid-auto-rows:minmax(100px,min(210px,calc((100% - (var(--recess-rows) - 1)*12px)/var(--recess-rows))))!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style id="refined-theme">
@@ -1056,6 +1067,15 @@ html body.pastel-whole-screen #app header button#roster-edit-button i {color:#4a
 html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;}
 html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button {white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;min-width:0!important;padding:8px 3px!important;gap:3px!important;font-size:12px!important;}
 html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i {flex-shrink:0;font-size:12px!important;}
+
+/* 字級直接使用滑桿計算值，不受 vw 上限影響 */
+html body.pastel-whole-screen .recess-pending-announcements .recess-pending-notice-list > div {font-size:var(--notice-font)!important;line-height:1.25!important;}
+html body.pastel-whole-screen .recess-pending-announcements .recess-pending-notice-list > div > span {font-size:inherit!important;line-height:inherit!important;}
+html body.pastel-whole-screen .recess-pending-announcements .recess-pending-notice-list > div > span.bg-amber-400 {font-size:.85em!important;}
+html body.pastel-whole-screen .cb-writing .cb-column.cb-item {font-size:var(--cb-font-size)!important;}
+html body.pastel-whole-screen .cb-writing .cb-item .cb-part,html body.pastel-whole-screen .cb-writing .cb-item .cb-index {font-size:inherit!important;}
+html body.pastel-whole-screen .cb-writing .cb-item .cb-horizontal {font-size:.82em!important;}
+html body.pastel-whole-screen .cb-writing .cb-item .cb-pages {font-size:.78em!important;}
 </style>
 </head>
 <body class="pastel-whole-screen h-screen w-screen overflow-hidden">
@@ -1070,6 +1090,7 @@ html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i
               <button class="cb-btn" @click="contactBoardOpen=false">← 返回班級大屏</button>
               <button class="cb-btn" @click="openContactEditor">✎ 編輯聯絡簿</button>
               <button class="cb-btn" @click="contactPreviewDate=contactToday()">顯示今天</button>
+              <label class="board-size-control">功課字體 <input type="range" min="24" max="100" :value="contactManualFont || contactFontSize" @input="contactManualFont=Number($event.target.value)" aria-label="功課字體大小">{{contactFontSize}}px <button @click="contactManualFont=0">自動</button></label>
               <input type="date" v-model="contactPreviewDate" aria-label="查看聯絡簿日期" style="background:#f0fdf4;color:#123d31;border-radius:8px;padding:7px" />
             </div>
             <div class="cb-header-clock board-header-clock flex items-center gap-3 bg-slate-900/90 text-white px-3.5 py-1.5 rounded-xl border border-slate-700/60" aria-label="現在日期與時間">
@@ -1112,7 +1133,7 @@ html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i
                 </div>
               </section>
             </aside>
-            <div class="cb-writing" ref="contactWriting" :style="{'--cb-font-size':contactFontSize+'px'}">
+            <div class="cb-writing" ref="contactWriting" :style="{'--cb-font-size':contactFontSize+'px','--cb-date-size':Math.min(44,contactFontSize)+'px'}">
               <div class="cb-column cb-date"><template v-for="(part,i) in contactDateParts(contactPreviewDate)" :key="i"><span :class="['cb-date-part',part.horizontal?'cb-date-number':'']">{{part.text}}</span></template></div>
               <div class="cb-column cb-item" v-for="(task,i) in contactShownTasks" :key="i">
                 <span class="cb-index">{{contactCircle(i+1)}}</span>
@@ -1445,18 +1466,19 @@ html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i
                     </div>
 
                     <!-- 情況 B：有同學需要處理作業 (隨人數被點掉，公告區與字型動態自動放大) -->
-                    <div v-else-if="todayReminders.length > 0" :class="recessAnnouncementClass.container" class="recess-pending-announcements">
+                    <div v-else-if="todayReminders.length > 0" :class="recessAnnouncementClass.container" class="recess-pending-announcements" :style="noticeDisplayStyle">
                         <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-indigo-500/30">
                             <div class="flex items-center gap-2" :class="recessAnnouncementClass.title">
                                 <i class="fa-solid fa-bullhorn text-amber-400 animate-bounce"></i>
                                 <span class="tracking-wide">班級公告與提醒事項</span>
                                 <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full font-bold ml-1 flex items-center gap-1">
                                     <i class="fa-solid fa-arrow-up-right-dots text-amber-400"></i>
-                                    <span>目前顯示 {{ displayedStudents.length }} 位學生（公告自動放大中 🚀）</span>
+                                    <span>目前顯示 {{ displayedStudents.length }} 位學生（{{ noticeManual ? '手動調整' : '公告自動縮放' }}）</span>
                                 </span>
                             </div>
 
                             <div class="flex items-center gap-1.5 shrink-0">
+                                <label class="board-size-control">公告大小 <input type="range" min="12" max="55" :value="noticePercent" @input="noticeManual=Number($event.target.value)" aria-label="公告大小">{{Math.round(noticePercent*1.2)}}px <button @click="noticeManual=0">自動</button></label>
                                 <button @click="openRandomPicker" title="班級隨機抽籤" class="px-2.5 py-1 bg-sky-600/80 hover:bg-sky-500 text-white text-xs font-bold rounded-lg border border-sky-400/40 shadow transition">
                                     <i class="fa-solid fa-dice"></i> 抽籤
                                 </button>
@@ -2086,20 +2108,22 @@ html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i
                         contactBook.value={...contactBook.value,[contactEditDate.value]:draft};contactMorningBook.value={...contactMorningBook.value,[contactEditDate.value]:morningDraft};contactPreviewDate.value=contactEditDate.value;contactEditorOpen.value=false;contactSyncStatus.value='聯絡簿已儲存至雲端';nextTick(fitContactText);
                     }catch(e){contactEditorError.value='儲存失敗，請檢查 Firestore 權限與網路';console.warn(e)}finally{contactSaving.value=false}
                 };
+                const contactManualFont=ref(0);
                 const fitContactText=()=>{
                     const el=contactWriting.value;if(!el)return;
+                    if(contactManualFont.value){contactFontSize.value=contactManualFont.value;el.style.setProperty('--cb-font-size',contactFontSize.value+'px');return;}
                     const cols=el.querySelectorAll('.cb-column');if(!cols.length)return;
                     const w=el.clientWidth-10,h=el.clientHeight-14,n=cols.length;
                     // 先讓每個作業在可用高度內自然向左換欄，再按實際總寬度微調字級。
                     // 不以最長作業的字數直接縮小所有文字。
-                    for(let px=66;px>=28;px-=2){
+                    for(let px=100;px>=24;px-=2){
                         contactFontSize.value=px;el.style.setProperty('--cb-font-size',px+'px');
                         const total=Array.from(cols).reduce((sum,c)=>sum+c.getBoundingClientRect().width,0)
                             +(n-1)*Math.min(16,Math.max(6,window.innerWidth*.008));
                         if(total<=w)break;
                     }
                 };
-                watch([contactShownTasks,contactBoardOpen,contactPreviewDate],()=>nextTick(fitContactText),{deep:true});
+                watch([contactShownTasks,contactBoardOpen,contactPreviewDate,contactManualFont],()=>nextTick(fitContactText),{deep:true});
                 if(typeof window!=='undefined')window.addEventListener('resize',()=>{if(contactBoardOpen.value)fitContactText()});
 
                 // 班級名稱與編輯控制
@@ -2591,6 +2615,9 @@ html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i
                     return 'compact';                     // 剩餘 15 人以上：精簡橫幅
                 });
 
+                const noticeManual=ref(0);
+                const noticePercent=computed(()=>noticeManual.value || (displayedStudents.value.length<=3?48:displayedStudents.value.length<=8?39:displayedStudents.value.length<=14?30:18));
+                const noticeDisplayStyle=computed(()=>({'--notice-height':noticePercent.value+'vh','--notice-font':`${Math.round(noticePercent.value*1.2)}px`}));
                 const recessAnnouncementClass = computed(() => {
                     switch (recessAnnouncementScale.value) {
                         case 'huge':
@@ -3166,7 +3193,7 @@ html body.pastel-whole-screen aside .glass-panel:has(.fa-toolbox) .grid button i
                     signatureTotalCount,
                     noPendingTasks,
                     recessAnnouncementScale,
-                    recessAnnouncementClass,
+                    recessAnnouncementClass, noticeManual, noticePercent, noticeDisplayStyle, contactManualFont,
                     hasStudentPending,
                     perfectStudentsCount,
                     currentTime,
